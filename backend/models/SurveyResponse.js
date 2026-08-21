@@ -9,8 +9,24 @@ const SurveyResponseSchema = new mongoose.Schema(
     location: { type: String, trim: true },
     productsSupplied: { type: [String], default: [] },
     productsSuppliedOther: { type: String, trim: true },
+    productsSuppliedDetails: { type: Map, of: String, default: {} },
+    purchaseSource: { type: [String], default: [] },
+    purchaseSourceOther: { type: String, trim: true },
+    businessType: { type: [String], default: [] },
+    businessTypeOther: { type: String, trim: true },
 
-    // 2. Restaurant Customers
+    // 2. Wastage
+    wastagePercentage: { type: String },
+    wastageFrequency: { type: String },
+    wastageReasons: { type: [String], default: [] },
+    wastageReasonsOther: { type: String, trim: true },
+    wastageAffectedProducts: { type: [String], default: [] },
+    wastageAffectedProductsOther: { type: String, trim: true },
+    wastageDisposal: { type: [String], default: [] },
+    wastageDisposalOther: { type: String, trim: true },
+    wastageSystemInterest: { type: String },
+
+    // 3. Restaurant Customers
     restaurantsSupplied: { type: String },
     orderMethods: { type: [String], default: [] },
     orderMethodsOther: { type: String, trim: true },
@@ -18,7 +34,8 @@ const SurveyResponseSchema = new mongoose.Schema(
     orderRecording: { type: [String], default: [] },
     orderRecordingOther: { type: String, trim: true },
 
-    // 3. Order & Delivery
+    // 4. Order & Delivery
+    orderLeadTime: { type: String },
     orderProblems: { type: [String], default: [] },
     orderProblemsOther: { type: String, trim: true },
     deliveryConfirmation: { type: [String], default: [] },
@@ -27,14 +44,14 @@ const SurveyResponseSchema = new mongoose.Schema(
     returnReasons: { type: [String], default: [] },
     returnReasonsOther: { type: String, trim: true },
 
-    // 4. Stock & Billing
+    // 5. Stock & Billing
     stockManagement: { type: [String], default: [] },
     stockManagementOther: { type: String, trim: true },
     stockShortageFrequency: { type: String },
     invoiceCreation: { type: [String], default: [] },
     invoiceCreationOther: { type: String, trim: true },
 
-    // 5. Payment Management
+    // 6. Payment Management
     paymentMethods: { type: [String], default: [] },
     paymentMethodsOther: { type: String, trim: true },
     suppliesOnCredit: { type: String },
@@ -43,7 +60,7 @@ const SurveyResponseSchema = new mongoose.Schema(
     paymentProblems: { type: [String], default: [] },
     paymentProblemsOther: { type: String, trim: true },
 
-    // 6. Software Requirements
+    // 7. Software Requirements
     systemUsefulness: { type: String },
     desiredFeatures: { type: [String], default: [] },
     desiredFeaturesOther: { type: String, trim: true },
@@ -52,10 +69,10 @@ const SurveyResponseSchema = new mongoose.Schema(
     reasonablePrice: { type: String },
     interestedInDemo: { type: String },
 
-    // 7. Final Question
+    // 8. Final Question
     oneChangeWanted: { type: String, trim: true },
 
-    // 8. Surveyor Notes
+    // 9. Surveyor Notes
     vendorInterest: { type: String },
     currentSoftwareUsed: { type: String, trim: true },
     importantProblemIdentified: { type: String, trim: true },

@@ -1,4 +1,4 @@
-function CheckboxGroup({ field, value, otherValue, onChange, onOtherChange }) {
+function CheckboxGroup({ field, value, otherValue, detailsValue, onChange, onOtherChange, onDetailChange }) {
   const toggle = (option) => {
     const next = value.includes(option)
       ? value.filter((v) => v !== option)
@@ -10,16 +10,30 @@ function CheckboxGroup({ field, value, otherValue, onChange, onOtherChange }) {
     <div className="field">
       <p className="field-label">{field.label}</p>
       <div className="option-grid">
-        {field.options.map((option) => (
-          <label key={option} className="option">
-            <input
-              type="checkbox"
-              checked={value.includes(option)}
-              onChange={() => toggle(option)}
-            />
-            <span>{option}</span>
-          </label>
-        ))}
+        {field.options.map((option) => {
+          const checked = value.includes(option);
+          return (
+            <div key={option} className={field.subInput ? "option-with-sub" : undefined}>
+              <label className="option">
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => toggle(option)}
+                />
+                <span>{option}</span>
+              </label>
+              {field.subInput && checked && (
+                <input
+                  type="text"
+                  className="sub-input"
+                  placeholder={`Which ${option.toLowerCase()}?`}
+                  value={(detailsValue && detailsValue[option]) || ""}
+                  onChange={(e) => onDetailChange(field.name, option, e.target.value)}
+                />
+              )}
+            </div>
+          );
+        })}
         {field.other && (
           <label className="option option-other">
             <input
@@ -97,7 +111,7 @@ function TextArea({ field, value, onChange }) {
   );
 }
 
-export default function FormField({ field, formData, onChange }) {
+export default function FormField({ field, formData, onChange, onDetailChange }) {
   switch (field.type) {
     case "checkbox":
       return (
@@ -105,8 +119,10 @@ export default function FormField({ field, formData, onChange }) {
           field={field}
           value={formData[field.name]}
           otherValue={formData[`${field.name}Other`]}
+          detailsValue={formData[`${field.name}Details`]}
           onChange={onChange}
           onOtherChange={onChange}
+          onDetailChange={onDetailChange}
         />
       );
     case "radio":

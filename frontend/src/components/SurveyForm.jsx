@@ -11,6 +11,13 @@ export default function SurveyForm() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleDetailChange = (fieldName, option, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      [`${fieldName}Details`]: { ...prev[`${fieldName}Details`], [option]: value },
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus({ state: "submitting", message: "" });
@@ -34,7 +41,13 @@ export default function SurveyForm() {
         <section className="survey-section" key={section.title}>
           <h2 className="section-title">{section.title}</h2>
           {section.fields.map((field) => (
-            <FormField key={field.name} field={field} formData={formData} onChange={handleChange} />
+            <FormField
+              key={field.name}
+              field={field}
+              formData={formData}
+              onChange={handleChange}
+              onDetailChange={handleDetailChange}
+            />
           ))}
         </section>
       ))}
